@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b088foiwqiqjk" path="res://scenes/title.gd" id="1_4ignj"]
 [ext_resource type="PackedScene" uid="uid://dexcutuxukr63" path="res://backgrounds/stage.tscn" id="2_wosw1"]
+[ext_resource type="Texture2D" uid="uid://hc71qg3v8urr" path="res://assets/logo/zrultra is pooyp.png" id="3_p6dhs"]
 
 [node name="Title" type="Control" unique_id=846429307 node_paths=PackedStringArray("camera", "black")]
 layout_mode = 3
@@ -19,15 +20,6 @@ black = NodePath("CanvasLayer/ColorRect")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2091412395]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1705870869]
-
-[node name="Label" type="Label" parent="CanvasLayer" unique_id=142183477]
-anchors_preset = 10
-anchor_right = 1.0
-offset_top = 31.0
-offset_bottom = 54.0
-grow_horizontal = 2
-text = "Christmas Crisis Prototype"
-horizontal_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=989900121]
 anchors_preset = 7
@@ -51,6 +43,10 @@ text = "play
 layout_mode = 2
 text = "settings
 "
+
+[node name="ZrultraIsPooyp" type="Sprite2D" parent="CanvasLayer" unique_id=1070704012]
+position = Vector2(315, 134)
+texture = ExtResource("3_p6dhs")
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=727949790]
 anchors_preset = 15

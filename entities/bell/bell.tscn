@@ -1,10 +1,56 @@
 [gd_scene format=3 uid="uid://bk4tupso46bqg"]
 
-[ext_resource type="Texture2D" uid="uid://bbpcwahs5i1g7" path="res://icon.svg" id="1_l1lgm"]
 [ext_resource type="Script" uid="uid://cqraesynklvmw" path="res://entities/bell/bell.gd" id="1_nghcd"]
+[ext_resource type="Texture2D" uid="uid://ytbcxrlo6051" path="res://assets/i-aint-hear-no-bell---randy-from-south-park/bell1.png" id="2_2r05c"]
+[ext_resource type="Texture2D" uid="uid://c66igtong2dtl" path="res://assets/i-aint-hear-no-bell---randy-from-south-park/bell2.png" id="3_kcdvr"]
+[ext_resource type="Texture2D" uid="uid://c6s8tqm5aq4ek" path="res://assets/i-aint-hear-no-bell---randy-from-south-park/bell3.png" id="4_uwo00"]
+[ext_resource type="Texture2D" uid="uid://cvtwnvvsj8nou" path="res://assets/i-aint-hear-no-bell---randy-from-south-park/bell4.png" id="5_ydjnq"]
+[ext_resource type="Texture2D" uid="uid://bnshld12fo6fp" path="res://assets/i-aint-hear-no-bell---randy-from-south-park/bell5.png" id="6_lnobo"]
+[ext_resource type="Texture2D" uid="uid://burjnmmc14wv0" path="res://assets/i-aint-hear-no-bell---randy-from-south-park/bell6.png" id="7_r03or"]
+[ext_resource type="Texture2D" uid="uid://ioiv65dh4vra" path="res://assets/i-aint-hear-no-bell---randy-from-south-park/bell7.png" id="8_y8man"]
+[ext_resource type="Texture2D" uid="uid://dl02ufocr3n51" path="res://assets/i-aint-hear-no-bell---randy-from-south-park/bell8.png" id="9_dkl07"]
+[ext_resource type="PackedScene" uid="uid://bstbjpp6moh5f" path="res://components/object_effects/effects_component.tscn" id="10_kcdvr"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_l1lgm"]
 radius = 16.0
+
+[sub_resource type="Animation" id="Animation_kcdvr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [null]
+}
+
+[sub_resource type="Animation" id="Animation_nghcd"]
+resource_name = "default"
+loop_mode = 1
+step = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("2_2r05c"), ExtResource("3_kcdvr"), ExtResource("4_uwo00"), ExtResource("5_ydjnq"), ExtResource("6_lnobo"), ExtResource("7_r03or"), ExtResource("8_y8man"), ExtResource("9_dkl07")]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_0copx"]
+_data = {
+&"RESET": SubResource("Animation_kcdvr"),
+&"default": SubResource("Animation_nghcd")
+}
 
 [node name="Bell" type="Area2D" unique_id=1584476923]
 collision_layer = 2
@@ -14,6 +60,10 @@ script = ExtResource("1_nghcd")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1095596619]
 shape = SubResource("CircleShape2D_l1lgm")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1756418608]
-scale = Vector2(0.14062501, 0.13281251)
-texture = ExtResource("1_l1lgm")
+[node name="EffectsComponent" parent="." unique_id=472572251 instance=ExtResource("10_kcdvr")]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1279344826]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=403373266]
+libraries/ = SubResource("AnimationLibrary_0copx")
+autoplay = &"default"

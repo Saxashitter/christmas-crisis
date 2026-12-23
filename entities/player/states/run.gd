@@ -11,7 +11,7 @@ func enter():
 	var player: CharacterBody2D = target
 
 	player.direction = player.get_facing_direction()
-	player.animator.play("walk")
+	player.animator.play("run")
 	player.start_afterimage(0.08, 0.32)
 
 
