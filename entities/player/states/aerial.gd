@@ -13,7 +13,7 @@ func physics_process(delta: float):
 	var player: CharacterBody2D = target
 
 
-	var direction: int = player.get_facing_direction()
+	var direction: int = int(signf(player.get_movement_input()))
 	var speed: float = abs(player.velocity.x)
 
 	if direction != 0:

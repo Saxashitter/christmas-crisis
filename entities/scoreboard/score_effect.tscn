@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bjeog8j400iq6"]
+
+[ext_resource type="FontFile" uid="uid://b2mvr6kqcg5sf" path="res://assets/fonts/basic.png" id="1_uqavx"]
+[ext_resource type="Script" uid="uid://uw5aqjhhoit3" path="res://entities/scoreboard/score_effect.gd" id="2_u5ic3"]
+
+[node name="ScoreEffect" type="Node2D" unique_id=1722429108]
+script = ExtResource("2_u5ic3")
+
+[node name="Label2" type="Label" parent="." unique_id=1217839004]
+z_index = 2
+offset_left = -110.0
+offset_top = -38.0
+offset_right = 110.0
+offset_bottom = 38.0
+theme_override_fonts/font = ExtResource("1_uqavx")
+text = "15 SECS!!"
+horizontal_alignment = 1
+vertical_alignment = 1

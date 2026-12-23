@@ -29,8 +29,9 @@
 [ext_resource type="Texture2D" uid="uid://bnujwbiwe7fng" path="res://assets/elvin/sprites/elvinrunF6.png" id="21_0eo6o"]
 [ext_resource type="AudioStream" uid="uid://cn3xqsaq81t8w" path="res://assets/elvin/sounds/bounce.wav" id="22_50fht"]
 [ext_resource type="AudioStream" uid="uid://cpxa07bdtfur0" path="res://assets/elvin/sounds/jump.wav" id="23_wuv6x"]
-[ext_resource type="AudioStream" uid="uid://cno65fgdobg3y" path="res://assets/elvin/sounds/step.wav" id="24_qpopc"]
+[ext_resource type="AudioStream" uid="uid://djxldt8dyq45n" path="res://assets/elvin/sounds/step.wav" id="24_qpopc"]
 [ext_resource type="AudioStream" uid="uid://s3y1lg2ppikh" path="res://assets/elvin/sounds/toss.wav" id="25_wq0jh"]
+[ext_resource type="Script" uid="uid://b3ireb5lb8rf1" path="res://addons/afterimage_node2D/data/AfterImage2D.gd" id="32_vewsg"]
 
 [sub_resource type="Resource" id="Resource_26q78"]
 script = ExtResource("2_qiwj3")
@@ -199,7 +200,12 @@ jump_sfx = NodePath("Jump")
 step_sfx = NodePath("Step")
 toss_sfx = NodePath("Toss")
 
+[node name="EffectsComponent" type="Node2D" parent="." unique_id=92485014]
+script = ExtResource("9_bectd")
+metadata/_custom_type_script = "uid://c2va6xi1pvmdb"
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1386016938]
+z_index = 3
 position = Vector2(0, -16)
 texture = ExtResource("3_wvtmh")
 offset = Vector2(5, 0.5)
@@ -259,10 +265,6 @@ metadata/_custom_type_script = "uid://dolg50qkmcivf"
 
 [node name="RunTimer" type="Timer" parent="." unique_id=482893499]
 
-[node name="EffectsComponent" type="Node2D" parent="." unique_id=92485014]
-script = ExtResource("9_bectd")
-metadata/_custom_type_script = "uid://c2va6xi1pvmdb"
-
 [node name="Camera2D" type="Camera2D" parent="." unique_id=776820607]
 offset = Vector2(0, -50)
 position_smoothing_speed = 15.0
@@ -276,10 +278,11 @@ autoplay = &"idle"
 
 [node name="Bounce" type="AudioStreamPlayer" parent="." unique_id=350836421]
 stream = ExtResource("22_50fht")
+volume_db = -10.0
 
 [node name="Jump" type="AudioStreamPlayer" parent="." unique_id=1341329735]
 stream = ExtResource("23_wuv6x")
-max_polyphony = 4
+volume_db = -10.0
 
 [node name="Step" type="AudioStreamPlayer" parent="." unique_id=283675050]
 stream = ExtResource("24_qpopc")
@@ -287,3 +290,12 @@ max_polyphony = 8
 
 [node name="Toss" type="AudioStreamPlayer" parent="." unique_id=1322619264]
 stream = ExtResource("25_wq0jh")
+
+[node name="AfterImage2D" type="Node2D" parent="." unique_id=975202232 node_paths=PackedStringArray("sprite_to_copy")]
+modulate = Color(0, 1, 0, 1)
+position = Vector2(0, -16)
+script = ExtResource("32_vewsg")
+sprite_to_copy = NodePath("../Sprite2D")
+trail_amount = 4
+fade_time = 0.1
+metadata/_custom_type_script = "uid://b3ireb5lb8rf1"

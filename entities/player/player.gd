@@ -62,7 +62,6 @@ var direction: int = -1:
 
 func _ready() -> void:
 	mistletoe_tosses = metadata.MISTLETOE_TIMES
-	afterimage_timer.timeout.connect(on_timer_timeout)
 	add_to_group("players")
 
 
@@ -112,24 +111,13 @@ func get_facing_direction() -> int:
 
 
 func start_afterimage(time: float = 0.1, alpha_time: float = 0.025):
-	afterimage_time = alpha_time
-	print(alpha_time)
-	afterimage_timer.start(time)
+	$AfterImage2D.emiting = true
+	#afterimage_time = alpha_time
+	#afterimage_timer.start(time)
 
 func stop_afterimage():
-	afterimage_timer.stop()
-
-func on_timer_timeout():
-	print("loop")
-
-	var duration: float = afterimage_time
-	var afterimage_sprite: Sprite2D = effects.emit_afterimage(sprite, duration)
-	var tween: Tween = get_tree().create_tween()
-
-	afterimage_sprite.modulate = Color(0, 0.75, 0, 1)
-
-	tween.tween_property(afterimage_sprite, "modulate:a", 0, duration)
-
+	$AfterImage2D.emiting = false
+	#afterimage_timer.stop()
 
 func jump(vel: float = metadata.JUMP_VELOCITY):
 	var normal: Vector2 = Vector2(0, -1)

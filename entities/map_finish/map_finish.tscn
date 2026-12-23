@@ -1,15 +1,29 @@
 [gd_scene format=3 uid="uid://prf6e7so0v8w"]
 
 [ext_resource type="Script" uid="uid://biygw5j5543ro" path="res://entities/map_finish/map_finish.gd" id="1_xdrox"]
+[ext_resource type="Texture2D" uid="uid://chuodifewwh8h" path="res://assets/backgrounds/workshop1.png" id="2_n6u85"]
 
-[node name="MapFinish" type="Area2D" unique_id=1758990308]
-collision_layer = 0
-collision_mask = 2
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n6u85"]
+size = Vector2(81, 124)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gkac6"]
+size = Vector2(697, 504)
+
+[node name="MapFinish" type="StaticBody2D" unique_id=1325391568]
 script = ExtResource("1_xdrox")
 
-[node name="Label" type="Label" parent="." unique_id=1196038425]
-offset_left = -21.0
-offset_top = -18.0
-offset_right = 22.0
-offset_bottom = 5.0
-text = "finish"
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1634117321]
+position = Vector2(348, -252)
+texture = ExtResource("2_n6u85")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1079226382]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=594623341]
+position = Vector2(-0.5, -62)
+shape = SubResource("RectangleShape2D_n6u85")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=397200144]
+position = Vector2(387.5, -252)
+shape = SubResource("RectangleShape2D_gkac6")

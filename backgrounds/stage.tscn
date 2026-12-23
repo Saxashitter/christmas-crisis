@@ -15,6 +15,7 @@
 [node name="Parallax2D" type="Parallax2D" parent="." unique_id=1823773663]
 scroll_scale = Vector2(0, 0)
 repeat_size = Vector2(640, 0)
+repeat_times = 3
 
 [node name="Backdrop" type="Sprite2D" parent="Parallax2D" unique_id=1754213871]
 position = Vector2(320, 240)
@@ -23,6 +24,7 @@ texture = ExtResource("1_lmk17")
 [node name="Parallax2D2" type="Parallax2D" parent="." unique_id=584872820]
 scroll_scale = Vector2(0.2, 0)
 repeat_size = Vector2(640, 0)
+repeat_times = 3
 
 [node name="Stars" type="Sprite2D" parent="Parallax2D2" unique_id=163371880]
 position = Vector2(320, 240)
@@ -31,6 +33,7 @@ texture = ExtResource("2_8kpbg")
 [node name="Parallax2D3" type="Parallax2D" parent="." unique_id=1514609245]
 scroll_scale = Vector2(0.3, 0)
 repeat_size = Vector2(640, 0)
+repeat_times = 3
 
 [node name="Clouds" type="Sprite2D" parent="Parallax2D3" unique_id=1446144053]
 position = Vector2(320, 240)
@@ -39,6 +42,7 @@ texture = ExtResource("3_8kpbg")
 [node name="Parallax2D4" type="Parallax2D" parent="." unique_id=2086801887]
 scroll_scale = Vector2(0.4, 0)
 repeat_size = Vector2(640, 0)
+repeat_times = 3
 
 [node name="LeftAndRightSquillies" type="Sprite2D" parent="Parallax2D4" unique_id=385971993]
 position = Vector2(320, 240)
@@ -47,6 +51,7 @@ texture = ExtResource("4_mr6fk")
 [node name="Parallax2D5" type="Parallax2D" parent="." unique_id=1887678752]
 scroll_scale = Vector2(0.5, 0)
 repeat_size = Vector2(640, 0)
+repeat_times = 3
 
 [node name="MiddleSquillies" type="Sprite2D" parent="Parallax2D5" unique_id=1024596826]
 position = Vector2(320, 240)
@@ -55,6 +60,7 @@ texture = ExtResource("5_wnqod")
 [node name="Parallax2D6" type="Parallax2D" parent="." unique_id=1144275561]
 scroll_scale = Vector2(0.6, 0)
 repeat_size = Vector2(640, 0)
+repeat_times = 3
 
 [node name="FurthestMountains" type="Sprite2D" parent="Parallax2D6" unique_id=1260428688]
 position = Vector2(320, 200)
@@ -63,6 +69,7 @@ texture = ExtResource("6_ailf1")
 [node name="Parallax2D7" type="Parallax2D" parent="." unique_id=1573373367]
 scroll_scale = Vector2(0.65, 0)
 repeat_size = Vector2(640, 0)
+repeat_times = 3
 
 [node name="CloserMountains" type="Sprite2D" parent="Parallax2D7" unique_id=1674813736]
 position = Vector2(320, 200)
@@ -71,6 +78,7 @@ texture = ExtResource("7_rt0km")
 [node name="Parallax2D8" type="Parallax2D" parent="." unique_id=173842455]
 scroll_scale = Vector2(0.7, 0)
 repeat_size = Vector2(640, 0)
+repeat_times = 3
 
 [node name="Trees" type="Sprite2D" parent="Parallax2D8" unique_id=1280806207]
 position = Vector2(320, 136)
@@ -79,6 +87,7 @@ texture = ExtResource("8_dkwno")
 [node name="Parallax2D9" type="Parallax2D" parent="." unique_id=1407914994]
 scroll_scale = Vector2(0.75, 0)
 repeat_size = Vector2(640, 0)
+repeat_times = 3
 
 [node name="Snow" type="Sprite2D" parent="Parallax2D9" unique_id=1076312845]
 position = Vector2(320, 152)

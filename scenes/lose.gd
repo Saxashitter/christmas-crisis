@@ -1,5 +1,48 @@
 extends Control
 
 
-func _process(delta: float):
-	$Camera2D.position.x += 15 * delta
+var transitioning: bool = false
+var time: float = 0
+
+const SECRET_TEXT := "OUR DEVELOPER HAS US IN THE BASEMENT\nKILL SAXATAXA PLEASE TYVM"
+
+@export var black: ColorRect
+
+func _ready() -> void:
+	#var minutes: float = int(floori(time / 60.0))
+	#var seconds: float = (int(time) % 60)
+	#var time_str: String = "%02d:%02d" % [minutes, seconds]
+
+	#time_text.text = "your time is " + str(time_str)
+
+	transitioning = true
+
+	var tween: Tween = get_tree().create_tween()
+
+
+	MusicManager.play_music($Die)
+
+
+	tween.tween_property(black, "modulate:a", 0, 0.5)
+	tween.tween_callback(func(): transitioning = false)
+
+	var timer: SceneTreeTimer = get_tree().create_timer(10.0)
+	timer.timeout.connect(func():
+		transition(func():
+			get_tree().change_scene_to_file("res://scenes/title.tscn")
+			print(black.modulate.a)
+		)
+	)
+
+func _process(delta: float) -> void:
+	$Camera2D.position.x += 10 * delta
+
+
+func transition(callback: Callable):
+	if transitioning: return
+	transitioning = true
+
+	var tween: Tween = get_tree().create_tween()
+
+	tween.tween_property(black, "modulate:a", 1, 0.5)
+	tween.tween_callback(callback)

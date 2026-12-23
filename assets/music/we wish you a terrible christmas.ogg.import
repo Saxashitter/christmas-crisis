@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://djin0no30harn"
+path="res://.godot/imported/we wish you a terrible christmas.ogg-231cd9f6fec6b80ce257f3c3fbb2d6f7.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/music/we wish you a terrible christmas.ogg"
+dest_files=["res://.godot/imported/we wish you a terrible christmas.ogg-231cd9f6fec6b80ce257f3c3fbb2d6f7.oggvorbisstr"]
+
+[params]
+
+loop=true
+loop_offset=2.14
+bpm=0
+beat_count=0
+bar_beats=4

@@ -10,7 +10,6 @@ func enter():
 
 
 	if speed > 0:
-		print("walking?")
 		machine.change(walk)
 		return
 

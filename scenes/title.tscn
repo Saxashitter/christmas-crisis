@@ -1,8 +1,44 @@
 [gd_scene format=3 uid="uid://5m25akpg40hd"]
 
 [ext_resource type="Script" uid="uid://b088foiwqiqjk" path="res://scenes/title.gd" id="1_4ignj"]
+[ext_resource type="AudioStream" uid="uid://djin0no30harn" path="res://assets/music/we wish you a terrible christmas.ogg" id="2_4rr2b"]
 [ext_resource type="PackedScene" uid="uid://dexcutuxukr63" path="res://backgrounds/stage.tscn" id="2_wosw1"]
+[ext_resource type="Shader" uid="uid://c42r1bmhpo55y" path="res://shaders/snow.gdshader" id="3_b3w7a"]
 [ext_resource type="Texture2D" uid="uid://hc71qg3v8urr" path="res://assets/logo/zrultra is pooyp.png" id="3_p6dhs"]
+[ext_resource type="Shader" uid="uid://dso70ti3dv7dy" path="res://shaders/vhs.gdshader" id="5_4rr2b"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yql1r"]
+shader = ExtResource("3_b3w7a")
+shader_parameter/count = 450
+shader_parameter/slant = -0.10000000149012
+shader_parameter/speed = 5.0
+shader_parameter/blur = 0.00150000007125
+shader_parameter/colour = Color(1, 1, 1, 1)
+shader_parameter/size = Vector2(0.03, 0.03)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ia1n6"]
+shader = ExtResource("5_4rr2b")
+shader_parameter/overlay = false
+shader_parameter/resolution = Vector2(640, 360)
+shader_parameter/brightness = 1.0
+shader_parameter/scanlines_opacity = 0.990000047025
+shader_parameter/scanlines_width = 0.5
+shader_parameter/grille_opacity = 0.0
+shader_parameter/roll = false
+shader_parameter/roll_speed = 8.0
+shader_parameter/roll_size = 3.758000178505
+shader_parameter/roll_variation = 0.20000000624012
+shader_parameter/distort_intensity = 0.0
+shader_parameter/aberration = 4.7499999933364734e-08
+shader_parameter/noise_opacity = 1.0
+shader_parameter/noise_speed = 2.0
+shader_parameter/static_noise_intensity = 0.1110000052725
+shader_parameter/pixelate = false
+shader_parameter/discolor = false
+shader_parameter/warp_amount = 0.0
+shader_parameter/clip_warp = false
+shader_parameter/vignette_intensity = 0.0
+shader_parameter/vignette_opacity = 0.0
 
 [node name="Title" type="Control" unique_id=846429307 node_paths=PackedStringArray("camera", "black")]
 layout_mode = 3
@@ -15,11 +51,25 @@ script = ExtResource("1_4ignj")
 camera = NodePath("Camera2D")
 black = NodePath("CanvasLayer/ColorRect")
 
+[node name="WeWishYouATerribleChristmas" type="AudioStreamPlayer" parent="." unique_id=443376997]
+stream = ExtResource("2_4rr2b")
+volume_db = -10.0
+
 [node name="Stage" parent="." unique_id=906438273 instance=ExtResource("2_wosw1")]
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2091412395]
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1705870869]
+
+[node name="snow" type="ColorRect" parent="CanvasLayer" unique_id=897655408]
+material = SubResource("ShaderMaterial_yql1r")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=989900121]
 anchors_preset = 7
@@ -41,7 +91,7 @@ text = "play
 
 [node name="Settings" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1353231073]
 layout_mode = 2
-text = "settings
+text = "credits
 "
 
 [node name="ZrultraIsPooyp" type="Sprite2D" parent="CanvasLayer" unique_id=1070704012]
@@ -57,4 +107,15 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
+[node name="vhs" type="ColorRect" parent="CanvasLayer" unique_id=901052946]
+material = SubResource("ShaderMaterial_ia1n6")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(1, 1, 1, 0)
+
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/Play" to="." method="_on_play_pressed"]
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/Settings" to="." method="_on_settings_pressed"]

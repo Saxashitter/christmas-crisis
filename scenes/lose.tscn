@@ -2,8 +2,46 @@
 
 [ext_resource type="Script" uid="uid://2f1gttqvm5uc" path="res://scenes/lose.gd" id="1_r6nsb"]
 [ext_resource type="PackedScene" uid="uid://b8irqj1mm3jcb" path="res://backgrounds/evil_stage.tscn" id="1_vjdtf"]
+[ext_resource type="AudioStream" uid="uid://bvxk12ukfjodp" path="res://assets/music/DIE.ogg" id="2_r44po"]
+[ext_resource type="FontFile" uid="uid://b2mvr6kqcg5sf" path="res://assets/fonts/basic.png" id="3_10rtl"]
+[ext_resource type="Texture2D" uid="uid://fp1qk2jlh5n" path="res://assets/idk-gradient.png" id="4_h0cgr"]
+[ext_resource type="Shader" uid="uid://c42r1bmhpo55y" path="res://shaders/snow.gdshader" id="5_alj87"]
+[ext_resource type="Shader" uid="uid://dso70ti3dv7dy" path="res://shaders/vhs.gdshader" id="6_r44po"]
 
-[node name="Win" type="Control" unique_id=264070436]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yj0ov"]
+shader = ExtResource("5_alj87")
+shader_parameter/count = 450
+shader_parameter/slant = -0.10000000149012
+shader_parameter/speed = 5.0
+shader_parameter/blur = 0.00150000007125
+shader_parameter/colour = Color(1, 1, 1, 1)
+shader_parameter/size = Vector2(0.03, 0.03)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_sgf0w"]
+shader = ExtResource("6_r44po")
+shader_parameter/overlay = false
+shader_parameter/resolution = Vector2(640, 360)
+shader_parameter/brightness = 1.0
+shader_parameter/scanlines_opacity = 0.990000047025
+shader_parameter/scanlines_width = 0.5
+shader_parameter/grille_opacity = 0.0
+shader_parameter/roll = false
+shader_parameter/roll_speed = 8.0
+shader_parameter/roll_size = 3.758000178505
+shader_parameter/roll_variation = 0.20000000624012
+shader_parameter/distort_intensity = 0.0
+shader_parameter/aberration = 4.7499999933364734e-08
+shader_parameter/noise_opacity = 1.0
+shader_parameter/noise_speed = 2.0
+shader_parameter/static_noise_intensity = 0.1110000052725
+shader_parameter/pixelate = false
+shader_parameter/discolor = false
+shader_parameter/warp_amount = 0.0
+shader_parameter/clip_warp = false
+shader_parameter/vignette_intensity = 0.0
+shader_parameter/vignette_opacity = 0.0
+
+[node name="Win" type="Control" unique_id=264070436 node_paths=PackedStringArray("black")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -11,6 +49,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_r6nsb")
+black = NodePath("CanvasLayer/ColorRect")
+
+[node name="Die" type="AudioStreamPlayer" parent="." unique_id=10351267]
+stream = ExtResource("2_r44po")
 
 [node name="Stage" parent="." unique_id=906438273 instance=ExtResource("1_vjdtf")]
 
@@ -18,12 +60,43 @@ script = ExtResource("1_r6nsb")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=983485578]
 
+[node name="snow" type="ColorRect" parent="CanvasLayer" unique_id=957248372]
+material = SubResource("ShaderMaterial_yj0ov")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=156525945]
+position = Vector2(320, 180)
+texture = ExtResource("4_h0cgr")
+
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=1199060485]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "you loser"
+theme_override_fonts/font = ExtResource("3_10rtl")
+text = "GAME OVER"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=728926082]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="vhs" type="ColorRect" parent="CanvasLayer" unique_id=2044755324]
+material = SubResource("ShaderMaterial_sgf0w")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)

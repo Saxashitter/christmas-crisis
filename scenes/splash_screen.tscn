@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://b1v06dlapm4qb"]
+
+[ext_resource type="Script" uid="uid://f6cjqn005mtl" path="res://scenes/splash_screen.gd" id="1_hsxvm"]
+[ext_resource type="FontFile" uid="uid://b2mvr6kqcg5sf" path="res://assets/fonts/basic.png" id="1_n4g2v"]
+[ext_resource type="AudioStream" uid="uid://cfwh4v2v2rubv" path="res://assets/music/clairdesoftware.ogg" id="2_4gp4q"]
+
+[node name="SplashScreen" type="Control" unique_id=44015483]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hsxvm")
+
+[node name="Clairdesoftware" type="AudioStreamPlayer" parent="." unique_id=1705631266]
+stream = ExtResource("2_4gp4q")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=228816472]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="Label" type="Label" parent="." unique_id=466993368]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_n4g2v")
+text = "CLAIR DE SOFTWARE
+
+DIRECTED BY SAXATAXA AND ZRULTRA"
+horizontal_alignment = 1
+vertical_alignment = 1

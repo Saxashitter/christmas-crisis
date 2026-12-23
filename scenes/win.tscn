@@ -1,10 +1,48 @@
 [gd_scene format=3 uid="uid://dkexuprgxd8k2"]
 
 [ext_resource type="Script" uid="uid://dbvl4vurbml2u" path="res://scenes/win.gd" id="1_r4oei"]
+[ext_resource type="AudioStream" uid="uid://b3rs671iqr71v" path="res://assets/music/win.ogg" id="2_531e2"]
 [ext_resource type="PackedScene" uid="uid://dexcutuxukr63" path="res://backgrounds/stage.tscn" id="2_826fv"]
+[ext_resource type="Shader" uid="uid://c42r1bmhpo55y" path="res://shaders/snow.gdshader" id="3_4826q"]
 [ext_resource type="Texture2D" uid="uid://detd8mscn8a8f" path="res://assets/elvin/sprites/portrait.png" id="3_iiocm"]
+[ext_resource type="Texture2D" uid="uid://fp1qk2jlh5n" path="res://assets/idk-gradient.png" id="3_tylv2"]
+[ext_resource type="FontFile" uid="uid://b2mvr6kqcg5sf" path="res://assets/fonts/basic.png" id="4_yxbqr"]
+[ext_resource type="Shader" uid="uid://dso70ti3dv7dy" path="res://shaders/vhs.gdshader" id="7_531e2"]
 
-[node name="Win" type="Control" unique_id=264070436 node_paths=PackedStringArray("time_text")]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_d70ak"]
+shader = ExtResource("3_4826q")
+shader_parameter/count = 450
+shader_parameter/slant = -0.10000000149012
+shader_parameter/speed = 5.0
+shader_parameter/blur = 0.00150000007125
+shader_parameter/colour = Color(1, 1, 1, 1)
+shader_parameter/size = Vector2(0.03, 0.03)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_woh6y"]
+shader = ExtResource("7_531e2")
+shader_parameter/overlay = false
+shader_parameter/resolution = Vector2(640, 360)
+shader_parameter/brightness = 1.0
+shader_parameter/scanlines_opacity = 0.990000047025
+shader_parameter/scanlines_width = 0.5
+shader_parameter/grille_opacity = 0.0
+shader_parameter/roll = false
+shader_parameter/roll_speed = 8.0
+shader_parameter/roll_size = 3.758000178505
+shader_parameter/roll_variation = 0.20000000624012
+shader_parameter/distort_intensity = 0.0
+shader_parameter/aberration = 4.7499999933364734e-08
+shader_parameter/noise_opacity = 1.0
+shader_parameter/noise_speed = 2.0
+shader_parameter/static_noise_intensity = 0.1110000052725
+shader_parameter/pixelate = false
+shader_parameter/discolor = false
+shader_parameter/warp_amount = 0.0
+shader_parameter/clip_warp = false
+shader_parameter/vignette_intensity = 0.0
+shader_parameter/vignette_opacity = 0.0
+
+[node name="Win" type="Control" unique_id=264070436 node_paths=PackedStringArray("black")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,7 +50,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_r4oei")
-time_text = NodePath("CanvasLayer/Label")
+black = NodePath("CanvasLayer/ColorRect")
+
+[node name="Win" type="AudioStreamPlayer" parent="." unique_id=1710021777]
+stream = ExtResource("2_531e2")
 
 [node name="Stage" parent="." unique_id=906438273 instance=ExtResource("2_826fv")]
 
@@ -20,17 +61,79 @@ time_text = NodePath("CanvasLayer/Label")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=265387356]
 
-[node name="Label" type="Label" parent="CanvasLayer" unique_id=1199060485]
+[node name="snow" type="ColorRect" parent="CanvasLayer" unique_id=963038524]
+material = SubResource("ShaderMaterial_d70ak")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "you winner"
-horizontal_alignment = 1
-vertical_alignment = 1
+color = Color(1, 1, 1, 0)
+
+[node name="Sprite2D2" type="Sprite2D" parent="CanvasLayer" unique_id=1291382617]
+position = Vector2(320, 180)
+texture = ExtResource("3_tylv2")
 
 [node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=750230128]
-position = Vector2(611, 264)
+position = Vector2(96.00006, 225.00003)
 scale = Vector2(0.385, 0.385)
 texture = ExtResource("3_iiocm")
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=783470202]
+offset_left = 152.0
+offset_top = 55.0
+offset_right = 624.0
+offset_bottom = 109.0
+theme_override_fonts/font = ExtResource("4_yxbqr")
+text = "YOU WON!
+
+THANKS FOR PLAYING OUR (RUSHED) DEMO!"
+
+[node name="TimeElapsed" type="Label" parent="CanvasLayer" unique_id=1626520604]
+offset_left = 153.0
+offset_top = 158.0
+offset_right = 328.0
+offset_bottom = 181.0
+theme_override_fonts/font = ExtResource("4_yxbqr")
+text = "TIME ELAPSED: "
+
+[node name="TimeLeft" type="Label" parent="CanvasLayer" unique_id=1573443884]
+offset_left = 153.0
+offset_top = 184.0
+offset_right = 315.0
+offset_bottom = 207.0
+theme_override_fonts/font = ExtResource("4_yxbqr")
+text = "TIME LEFT: "
+
+[node name="Label4" type="Label" parent="CanvasLayer" unique_id=687182477]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -23.0
+offset_bottom = -23.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/line_spacing = 10
+theme_override_fonts/font = ExtResource("4_yxbqr")
+theme_override_font_sizes/font_size = 16
+text = "SHOW US SUPPORT IF YOU LIKE THE GAME
+WE ARE CONSIDERING MAKING A FULL VERSION!!"
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=799258889]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="vhs" type="ColorRect" parent="CanvasLayer" unique_id=1642866282]
+material = SubResource("ShaderMaterial_woh6y")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
