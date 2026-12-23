@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://prf6e7so0v8w"]
+
+[ext_resource type="Script" uid="uid://biygw5j5543ro" path="res://entities/map_finish/map_finish.gd" id="1_xdrox"]
+
+[node name="MapFinish" type="Area2D" unique_id=1758990308]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_xdrox")
+
+[node name="Label" type="Label" parent="." unique_id=1196038425]
+offset_left = -21.0
+offset_top = -18.0
+offset_right = 22.0
+offset_bottom = 5.0
+text = "finish"

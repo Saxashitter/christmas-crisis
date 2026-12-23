@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://b8irqj1mm3jcb"]
+
+[ext_resource type="PackedScene" uid="uid://dexcutuxukr63" path="res://backgrounds/stage.tscn" id="1_xrqaq"]
+
+[node name="Stage" unique_id=906438273 instance=ExtResource("1_xrqaq")]
+
+[node name="Backdrop" parent="Parallax2D" parent_id_path=PackedInt32Array(1823773663) index="0" unique_id=1754213871]
+modulate = Color(1.5261296, 0.37736687, 0, 1)
+
+[node name="Parallax2D3" parent="." index="2" unique_id=1514609245]
+modulate = Color(0.5701364, 0, 0.5701364, 1)
+
+[node name="Parallax2D4" parent="." index="3" unique_id=2086801887]
+modulate = Color(0.8660872, 0, 0.8660872, 1)
+
+[node name="Parallax2D5" parent="." index="4" unique_id=1887678752]
+modulate = Color(0.50161165, 0, 0.50161165, 1)
+
+[node name="Parallax2D6" parent="." index="5" unique_id=1144275561]
+modulate = Color(0.5411765, 0.63529414, 0.6627451, 1)
+
+[node name="Parallax2D7" parent="." index="6" unique_id=1573373367]
+modulate = Color(0.5411765, 0.63529414, 0.6627451, 1)
+
+[node name="Parallax2D9" parent="." index="8" unique_id=1407914994]
+modulate = Color(0.5411765, 0.63529414, 0.6627451, 1)

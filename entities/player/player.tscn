@@ -1,0 +1,248 @@
+[gd_scene format=3 uid="uid://m677in3sy47u"]
+
+[ext_resource type="Script" uid="uid://xdyjmqfewm43" path="res://entities/player/player.gd" id="1_merdl"]
+[ext_resource type="Script" uid="uid://ce8b8d7cavb5u" path="res://entities/player/resources/player_variables.gd" id="2_qiwj3"]
+[ext_resource type="Script" uid="uid://b47n20jrqdpai" path="res://classes/state_machine.gd" id="3_sglur"]
+[ext_resource type="Texture2D" uid="uid://cmy47pf6wkhc1" path="res://assets/elvin/sprites/elvin1.png" id="3_wvtmh"]
+[ext_resource type="Script" uid="uid://yi73jefn384i" path="res://entities/player/states/grounded.gd" id="4_fkugw"]
+[ext_resource type="Script" uid="uid://bg353q6lr8q2" path="res://entities/player/states/walk.gd" id="5_8fjmc"]
+[ext_resource type="Script" uid="uid://dvk7nvi3rpr4p" path="res://entities/player/states/aerial.gd" id="6_8fjmc"]
+[ext_resource type="Script" uid="uid://dyuwquw1ijaem" path="res://entities/player/states/run.gd" id="7_26q78"]
+[ext_resource type="Script" uid="uid://c2va6xi1pvmdb" path="res://components/object_effects/effects_component.gd" id="9_bectd"]
+[ext_resource type="Script" uid="uid://dge2tfnvjbue" path="res://entities/player/states/jump.gd" id="9_wvtmh"]
+[ext_resource type="Script" uid="uid://b2sdjigfrwm7a" path="res://entities/player/states/launched.gd" id="10_eyb6c"]
+[ext_resource type="Script" uid="uid://cbsfld0xm10mg" path="res://entities/player/player_camera.gd" id="11_3wlsy"]
+[ext_resource type="Texture2D" uid="uid://dj3mgx4l58tl0" path="res://assets/elvin/sprites/elvin2.png" id="11_yqrof"]
+[ext_resource type="Texture2D" uid="uid://b3lk3nk8gd0aj" path="res://assets/elvin/sprites/elvin3.png" id="12_3wlsy"]
+[ext_resource type="Texture2D" uid="uid://dpiultisen1e7" path="res://assets/elvin/sprites/elvin10.png" id="12_mtric"]
+[ext_resource type="Texture2D" uid="uid://bdrj54nl5feun" path="res://assets/elvin/sprites/elvin4.png" id="13_b2kln"]
+[ext_resource type="Texture2D" uid="uid://bmq5qjrp3o56e" path="res://assets/elvin/sprites/elvin8.png" id="13_eyb6c"]
+[ext_resource type="Texture2D" uid="uid://dp7vw6k4xifa8" path="res://assets/elvin/sprites/elvin9.png" id="14_221hk"]
+[ext_resource type="Texture2D" uid="uid://wln6oq5f2pxm" path="res://assets/elvin/sprites/elvin5.png" id="14_we0b7"]
+[ext_resource type="Texture2D" uid="uid://6nlohrns3c5u" path="res://assets/elvin/sprites/elvin6.png" id="15_mtric"]
+[ext_resource type="Texture2D" uid="uid://dv8gekobftd45" path="res://assets/elvin/sprites/elvin7.png" id="16_eyb6c"]
+[ext_resource type="AudioStream" uid="uid://cn3xqsaq81t8w" path="res://assets/elvin/sounds/bounce.wav" id="22_50fht"]
+[ext_resource type="AudioStream" uid="uid://cpxa07bdtfur0" path="res://assets/elvin/sounds/jump.wav" id="23_wuv6x"]
+[ext_resource type="AudioStream" uid="uid://cno65fgdobg3y" path="res://assets/elvin/sounds/step.wav" id="24_qpopc"]
+[ext_resource type="AudioStream" uid="uid://s3y1lg2ppikh" path="res://assets/elvin/sounds/toss.wav" id="25_wq0jh"]
+
+[sub_resource type="Resource" id="Resource_26q78"]
+script = ExtResource("2_qiwj3")
+metadata/_custom_type_script = "uid://ce8b8d7cavb5u"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b0kkn"]
+size = Vector2(9, 25)
+
+[sub_resource type="Animation" id="Animation_7thud"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_wvtmh")]
+}
+
+[sub_resource type="Animation" id="Animation_ghoj8"]
+resource_name = "fall"
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("12_mtric")]
+}
+
+[sub_resource type="Animation" id="Animation_wvtmh"]
+resource_name = "idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("3_wvtmh")]
+}
+
+[sub_resource type="Animation" id="Animation_t1t22"]
+resource_name = "jump"
+length = 0.16666667
+loop_mode = 1
+step = 0.083333336
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.083333336),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [ExtResource("13_eyb6c"), ExtResource("14_221hk")]
+}
+
+[sub_resource type="Animation" id="Animation_221hk"]
+resource_name = "walk"
+loop_mode = 1
+step = 0.16666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:texture")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666666, 0.3333333, 0.5, 0.6666666, 0.8333333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("11_yqrof"), ExtResource("12_3wlsy"), ExtResource("13_b2kln"), ExtResource("14_we0b7"), ExtResource("15_mtric"), ExtResource("16_eyb6c")]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.33333334, 0.8333333),
+"transitions": PackedFloat32Array(1, 1),
+"values": [{
+"args": [],
+"method": &"play_step"
+}, {
+"args": [],
+"method": &"play_step"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7thud"]
+_data = {
+&"RESET": SubResource("Animation_7thud"),
+&"fall": SubResource("Animation_ghoj8"),
+&"idle": SubResource("Animation_wvtmh"),
+&"jump": SubResource("Animation_t1t22"),
+&"walk": SubResource("Animation_221hk")
+}
+
+[node name="Player" type="CharacterBody2D" unique_id=1298163947 node_paths=PackedStringArray("machine", "effects", "sprite", "animator", "camera", "afterimage_timer", "bounce_sfx", "jump_sfx", "step_sfx", "toss_sfx")]
+collision_layer = 2
+collision_mask = 3
+floor_constant_speed = true
+floor_snap_length = 14.0
+script = ExtResource("1_merdl")
+machine = NodePath("StateMachine")
+metadata = SubResource("Resource_26q78")
+effects = NodePath("EffectsComponent")
+sprite = NodePath("Sprite2D")
+animator = NodePath("AnimationPlayer")
+camera = NodePath("Camera2D")
+afterimage_timer = NodePath("RunTimer")
+bounce_sfx = NodePath("Bounce")
+jump_sfx = NodePath("Jump")
+step_sfx = NodePath("Step")
+toss_sfx = NodePath("Toss")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1386016938]
+position = Vector2(0, -16)
+texture = ExtResource("3_wvtmh")
+offset = Vector2(5, 0.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=150246530]
+position = Vector2(0.5, -12.5)
+shape = SubResource("RectangleShape2D_b0kkn")
+
+[node name="StateMachine" type="Node" parent="." unique_id=1445428378 node_paths=PackedStringArray("default_state")]
+script = ExtResource("3_sglur")
+default_state = NodePath("Idle")
+metadata/_custom_type_script = "uid://b47n20jrqdpai"
+
+[node name="Idle" type="Node" parent="StateMachine" unique_id=1433011531 node_paths=PackedStringArray("aerial", "jump", "walk")]
+script = ExtResource("4_fkugw")
+aerial = NodePath("../Aerial")
+jump = NodePath("../Jump")
+walk = NodePath("../Walk")
+metadata/_custom_type_script = "uid://dolg50qkmcivf"
+
+[node name="Walk" type="Node" parent="StateMachine" unique_id=401067692 node_paths=PackedStringArray("aerial", "run", "idle", "jump")]
+script = ExtResource("5_8fjmc")
+aerial = NodePath("../Aerial")
+run = NodePath("../Run")
+idle = NodePath("../Idle")
+jump = NodePath("../Jump")
+metadata/_custom_type_script = "uid://dolg50qkmcivf"
+
+[node name="Run" type="Node" parent="StateMachine" unique_id=1413882923 node_paths=PackedStringArray("aerial", "walk", "idle", "jump", "timer")]
+script = ExtResource("7_26q78")
+aerial = NodePath("../Aerial")
+walk = NodePath("../Walk")
+idle = NodePath("../Idle")
+jump = NodePath("../Jump")
+timer = NodePath("../../RunTimer")
+metadata/_custom_type_script = "uid://dolg50qkmcivf"
+
+[node name="Aerial" type="Node" parent="StateMachine" unique_id=1288446853 node_paths=PackedStringArray("idle", "walk", "jump")]
+script = ExtResource("6_8fjmc")
+idle = NodePath("../Idle")
+walk = NodePath("../Walk")
+jump = NodePath("../Jump")
+metadata/_custom_type_script = "uid://dolg50qkmcivf"
+
+[node name="Jump" type="Node" parent="StateMachine" unique_id=200818498 node_paths=PackedStringArray("aerial", "idle", "walk", "jump")]
+script = ExtResource("9_wvtmh")
+aerial = NodePath("../Aerial")
+idle = NodePath("../Idle")
+walk = NodePath("../Walk")
+jump = NodePath(".")
+metadata/_custom_type_script = "uid://dolg50qkmcivf"
+
+[node name="Launched" type="Node" parent="StateMachine" unique_id=1385824713 node_paths=PackedStringArray("aerial")]
+script = ExtResource("10_eyb6c")
+aerial = NodePath("../Aerial")
+metadata/_custom_type_script = "uid://dolg50qkmcivf"
+
+[node name="RunTimer" type="Timer" parent="." unique_id=482893499]
+
+[node name="EffectsComponent" type="Node2D" parent="." unique_id=92485014]
+script = ExtResource("9_bectd")
+metadata/_custom_type_script = "uid://c2va6xi1pvmdb"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=776820607]
+offset = Vector2(0, -50)
+position_smoothing_speed = 15.0
+drag_vertical_enabled = true
+editor_draw_drag_margin = true
+script = ExtResource("11_3wlsy")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1676154941]
+libraries/ = SubResource("AnimationLibrary_7thud")
+autoplay = &"idle"
+
+[node name="Bounce" type="AudioStreamPlayer" parent="." unique_id=350836421]
+stream = ExtResource("22_50fht")
+
+[node name="Jump" type="AudioStreamPlayer" parent="." unique_id=1341329735]
+stream = ExtResource("23_wuv6x")
+max_polyphony = 4
+
+[node name="Step" type="AudioStreamPlayer" parent="." unique_id=283675050]
+stream = ExtResource("24_qpopc")
+max_polyphony = 8
+
+[node name="Toss" type="AudioStreamPlayer" parent="." unique_id=1322619264]
+stream = ExtResource("25_wq0jh")

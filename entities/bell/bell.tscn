@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bk4tupso46bqg"]
+
+[ext_resource type="Texture2D" uid="uid://bbpcwahs5i1g7" path="res://icon.svg" id="1_l1lgm"]
+[ext_resource type="Script" uid="uid://cqraesynklvmw" path="res://entities/bell/bell.gd" id="1_nghcd"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_l1lgm"]
+radius = 16.0
+
+[node name="Bell" type="Area2D" unique_id=1584476923]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_nghcd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1095596619]
+shape = SubResource("CircleShape2D_l1lgm")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1756418608]
+scale = Vector2(0.14062501, 0.13281251)
+texture = ExtResource("1_l1lgm")

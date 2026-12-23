@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://5m25akpg40hd"]
+
+[ext_resource type="Script" uid="uid://b088foiwqiqjk" path="res://scenes/title.gd" id="1_4ignj"]
+[ext_resource type="PackedScene" uid="uid://dexcutuxukr63" path="res://backgrounds/stage.tscn" id="2_wosw1"]
+
+[node name="Title" type="Control" unique_id=846429307 node_paths=PackedStringArray("camera", "black")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_4ignj")
+camera = NodePath("Camera2D")
+black = NodePath("CanvasLayer/ColorRect")
+
+[node name="Stage" parent="." unique_id=906438273 instance=ExtResource("2_wosw1")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2091412395]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1705870869]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=142183477]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 31.0
+offset_bottom = 54.0
+grow_horizontal = 2
+text = "Christmas Crisis Prototype"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=989900121]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -160.0
+offset_top = -114.0
+offset_right = 160.0
+offset_bottom = -48.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Play" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=606762153]
+layout_mode = 2
+text = "play
+"
+
+[node name="Settings" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1353231073]
+layout_mode = 2
+text = "settings
+"
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=727949790]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/Play" to="." method="_on_play_pressed"]

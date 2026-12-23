@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://cdj8b1ci4uksp"]
+
+[ext_resource type="Script" uid="uid://dbm7atskbt6l5" path="res://components/ui.gd" id="1_2clg8"]
+[ext_resource type="FontFile" uid="uid://b2mvr6kqcg5sf" path="res://assets/fonts/basic.png" id="2_o5ar4"]
+
+[node name="Ui" type="Control" unique_id=550267168 node_paths=PackedStringArray("time_label", "mistletoe_label")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_2clg8")
+time_label = NodePath("time")
+mistletoe_label = NodePath("mistletoe")
+
+[node name="time" type="Label" parent="." unique_id=1578596141]
+layout_mode = 1
+offset_left = 7.0
+offset_top = 5.0
+offset_right = 99.0
+offset_bottom = 28.0
+theme_override_fonts/font = ExtResource("2_o5ar4")
+text = "PLACEHOLDER"
+
+[node name="mistletoe" type="Label" parent="." unique_id=222141157]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 24.0
+offset_right = 99.0
+offset_bottom = 47.0
+theme_override_fonts/font = ExtResource("2_o5ar4")
+text = "PLACEHOLDER"

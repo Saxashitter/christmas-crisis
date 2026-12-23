@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dkexuprgxd8k2"]
+
+[ext_resource type="Script" uid="uid://dbvl4vurbml2u" path="res://scenes/win.gd" id="1_r4oei"]
+[ext_resource type="PackedScene" uid="uid://dexcutuxukr63" path="res://backgrounds/stage.tscn" id="2_826fv"]
+[ext_resource type="Texture2D" uid="uid://detd8mscn8a8f" path="res://assets/elvin/sprites/portrait.png" id="3_iiocm"]
+
+[node name="Win" type="Control" unique_id=264070436 node_paths=PackedStringArray("time_text")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_r4oei")
+time_text = NodePath("CanvasLayer/Label")
+
+[node name="Stage" parent="." unique_id=906438273 instance=ExtResource("2_826fv")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1113052469]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=265387356]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1199060485]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "you winner"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="CanvasLayer" unique_id=750230128]
+position = Vector2(611, 264)
+scale = Vector2(0.385, 0.385)
+texture = ExtResource("3_iiocm")

@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://btfw5oa03yieg"]
+
+[ext_resource type="Script" uid="uid://bf0jhgyre6cw0" path="res://entities/player/mistletoe/player_mistletoe.gd" id="1_thnav"]
+[ext_resource type="Texture2D" uid="uid://8i4pngem0idh" path="res://assets/elvin/sprites/mistletoe.png" id="2_thnav"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_88y1b"]
+size = Vector2(8, 4)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_thnav"]
+radius = 12.0
+
+[node name="PlayerMistletoe" type="CharacterBody2D" unique_id=889143392 node_paths=PackedStringArray("collection_area")]
+collision_layer = 8
+floor_stop_on_slope = false
+floor_block_on_wall = false
+floor_snap_length = 0.0
+script = ExtResource("1_thnav")
+collection_area = NodePath("CollectionArea")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=303700221]
+position = Vector2(0, -8)
+shape = SubResource("RectangleShape2D_88y1b")
+
+[node name="CollectionArea" type="Area2D" parent="." unique_id=1213368984]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollectionArea" unique_id=638569772]
+position = Vector2(0, -8)
+shape = SubResource("CircleShape2D_thnav")
+
+[node name="Mistletoe" type="Sprite2D" parent="." unique_id=684355853]
+position = Vector2(0, -8)
+scale = Vector2(2, 2)
+texture = ExtResource("2_thnav")
+
+[connection signal="body_entered" from="CollectionArea" to="." method="on_mistletoe_area_collision"]

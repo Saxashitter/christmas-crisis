@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://cxwy51ejxdbng"]
+
+[ext_resource type="Script" uid="uid://broj4yga6cyne" path="res://scenes/game.gd" id="1_lbhrr"]
+[ext_resource type="Shader" uid="uid://dso70ti3dv7dy" path="res://shaders/vhs.gdshader" id="1_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://m677in3sy47u" path="res://entities/player/player.tscn" id="1_uwrxv"]
+[ext_resource type="PackedScene" uid="uid://2ula8kir1p6k" path="res://maps/stage.tscn" id="1_yqjtg"]
+[ext_resource type="PackedScene" uid="uid://cdj8b1ci4uksp" path="res://components/ui.tscn" id="4_iywne"]
+[ext_resource type="PackedScene" uid="uid://prf6e7so0v8w" path="res://entities/map_finish.tscn" id="6_p57ef"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yqjtg"]
+shader = ExtResource("1_lnu2h")
+shader_parameter/overlay = false
+shader_parameter/resolution = Vector2(640, 360)
+shader_parameter/brightness = 1.0
+shader_parameter/scanlines_opacity = 0.4
+shader_parameter/scanlines_width = 0.25
+shader_parameter/grille_opacity = 0.0
+shader_parameter/roll = false
+shader_parameter/roll_speed = 8.0
+shader_parameter/roll_size = 0.0
+shader_parameter/roll_variation = 1.8
+shader_parameter/distort_intensity = 0.050000002375
+shader_parameter/aberration = 4.7499999933364734e-08
+shader_parameter/noise_opacity = 0.134000006365
+shader_parameter/noise_speed = 2.0
+shader_parameter/static_noise_intensity = 0.06
+shader_parameter/pixelate = false
+shader_parameter/discolor = false
+shader_parameter/warp_amount = 0.0
+shader_parameter/clip_warp = false
+shader_parameter/vignette_intensity = 0.4
+shader_parameter/vignette_opacity = 0.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p57ef"]
+size = Vector2(39, 11)
+
+[node name="Game" type="Node2D" unique_id=1218737111 node_paths=PackedStringArray("black")]
+script = ExtResource("1_lbhrr")
+black = NodePath("CanvasLayer/ColorRect2")
+
+[node name="Stage" parent="." unique_id=2034954507 instance=ExtResource("1_yqjtg")]
+
+[node name="Player" parent="." unique_id=390462374 instance=ExtResource("1_uwrxv")]
+position = Vector2(148, 258)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1379141227]
+
+[node name="Ui" parent="CanvasLayer" unique_id=550267168 node_paths=PackedStringArray("player", "game") instance=ExtResource("4_iywne")]
+player = NodePath("../../Player")
+game = NodePath("../..")
+
+[node name="ColorRect2" type="ColorRect" parent="CanvasLayer" unique_id=2024812222]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=2064886372]
+material = SubResource("ShaderMaterial_yqjtg")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[node name="MapFinish" parent="." unique_id=1758990308 node_paths=PackedStringArray("collision_shape") instance=ExtResource("6_p57ef")]
+position = Vector2(481, 208)
+collision_shape = NodePath("CollisionShape2D")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MapFinish" unique_id=25418332]
+position = Vector2(0.5, -5.5)
+shape = SubResource("RectangleShape2D_p57ef")

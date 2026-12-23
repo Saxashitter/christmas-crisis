@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bstbjpp6moh5f"]
+
+[ext_resource type="Script" uid="uid://c2va6xi1pvmdb" path="res://components/object_effects/effects_component.gd" id="1_smlvf"]
+
+[node name="EffectsComponent" type="Node2D" unique_id=472572251]
+top_level = true
+script = ExtResource("1_smlvf")

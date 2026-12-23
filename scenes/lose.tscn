@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://dv1ifm7wx46ec"]
+
+[ext_resource type="Script" uid="uid://2f1gttqvm5uc" path="res://scenes/lose.gd" id="1_r6nsb"]
+[ext_resource type="PackedScene" uid="uid://b8irqj1mm3jcb" path="res://backgrounds/evil_stage.tscn" id="1_vjdtf"]
+
+[node name="Win" type="Control" unique_id=264070436]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_r6nsb")
+
+[node name="Stage" parent="." unique_id=906438273 instance=ExtResource("1_vjdtf")]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=94854277]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=983485578]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1199060485]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "you loser"
+horizontal_alignment = 1
+vertical_alignment = 1

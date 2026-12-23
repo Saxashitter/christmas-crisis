@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dkexuprgxd8k2"]
+
+[ext_resource type="Script" uid="uid://dbvl4vurbml2u" path="res://scenes/win.gd" id="1_r4oei"]
+
+[node name="Win" type="Control" unique_id=264070436 node_paths=PackedStringArray("time_text")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_r4oei")
+time_text = NodePath("Label")
+
+[node name="Label" type="Label" parent="." unique_id=1199060485]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "you winner"
+horizontal_alignment = 1
+vertical_alignment = 1
