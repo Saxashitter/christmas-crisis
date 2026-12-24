@@ -6,7 +6,6 @@ extends Control
 
 var transitioning: bool = false
 var game_scene: PackedScene = preload("res://scenes/game.tscn")
-var settings_scene: PackedScene = preload("res://scenes/credits.tscn")
 
 
 func _ready():
@@ -42,8 +41,3 @@ func _on_play_pressed() -> void:
 
 func _process(delta: float):
 	camera.position.x += 50 * delta
-
-
-func _on_settings_pressed() -> void:
-	transition(func():
-		get_tree().change_scene_to_packed(settings_scene))

@@ -89,11 +89,6 @@ layout_mode = 2
 text = "play
 "
 
-[node name="Settings" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1353231073]
-layout_mode = 2
-text = "credits
-"
-
 [node name="ZrultraIsPooyp" type="Sprite2D" parent="CanvasLayer" unique_id=1070704012]
 position = Vector2(315, 134)
 texture = ExtResource("3_p6dhs")
@@ -118,4 +113,3 @@ mouse_filter = 2
 color = Color(1, 1, 1, 0)
 
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/Play" to="." method="_on_play_pressed"]
-[connection signal="pressed" from="CanvasLayer/VBoxContainer/Settings" to="." method="_on_settings_pressed"]
